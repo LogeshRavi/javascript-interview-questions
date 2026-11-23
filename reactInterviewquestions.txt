@@ -20,7 +20,6 @@ A re-render doesn’t always mean a DOM update—React only updates the DOM when
 
 3.What  is the Concurrent feature in React?
 
-
 Concurrent features in React allow rendering to be interruptible and priority-based.
 React can pause low-priority updates, handle urgent user interactions first, and resume work later.
 This improves responsiveness and prevents UI blocking, especially in large applications.
@@ -88,9 +87,6 @@ integrating third-party libraries, but should be used sparingly.
  
 example
 
-
-\
-
 Parent Component:-
 
 
@@ -152,11 +148,11 @@ I'll first identify where the performance issue is happening whether it's due to
 heavy API calls, large DOM rendering, memory leaks, or expensive calculations.
 
 Step 1: Reproduce the Issue 
-Step 2: Use React DevTools Profiler --> "I use React DevTools Profiler to identify unnecessary re-renders
+Step 2: Use React DevTools Profiler --> I use React DevTools Profiler to identify unnecessary re-renders
 Step 3: Fix Unnecessary Re-renders  --> using useMemo and useCallback hooks
 Step 4: Optimize Component Rendering  --> React.memo
-Step 5: Optimize Large Lists --> I use virtualization. Because rendering 5000 DOM elements freezes UI.
-Step 6: API Optimization --> Debounce search API, Pagination, Caching, Parallel API calls, Avoid duplicate API calls
+Step 5: Optimize Large Lists --> I use list virtualization. Because rendering 5000 DOM elements freezes UI.
+Step 6: API Optimization --> Debounce search API, Pagination, Parallel API calls, Avoid duplicate API calls
 Step 7: Bundle Size Analysis --> I use webpack bundle analyzer and Code splitting, Lazy loading
 
 
@@ -232,7 +228,6 @@ HOC
 
 A Higher-Order Component, or HOC, is a function that takes a component as input and returns a new component with 
 additional functionality.
-
 
 We use it to reuse common logic across multiple components without duplicating code.
 
@@ -429,6 +424,13 @@ function --> simple js function, use hooks, light weight
 class --> use lifecycle method, this keywords, more boilerplate 
 
 -----------------------------------------------------------------------------------
+What are keys in React ?
+
+Keys are used to uniquely identify the elements in the list.
+react will use this to indentify, which elements in the list have been 
+added, removed or updated
+
+-------------------------------------------------------------------------------------------
 lifecycle in react 
 
 React has three main lifecycle phases: mounting, updating, and unmounting. 
@@ -460,22 +462,36 @@ Yes, I have worked with custom hooks in React to reuse logic across multiple com
 
 For example, I can create a custom hook called useFetch to handle API calls, loading state, and error handling. 
 Instead of writing the same logic in every component, I can reuse this hook wherever I need to fetch data.
+It also makes the components cleaner and easier to maintain.
 
-It also makes the components cleaner and easier to maintain
-
--------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------
 Redux vs Context API 
 
-In my React projects, I choose between Context API and Redux based on the complexity of the application and how the state is shared.
+In my React projects, I choose between Context API and Redux based on the complexity of the application and 
+how the state is shared.
 
-I use Context API for relatively simple global data, such as theme, language, or authentication information, 
-where updates and state management are straightforward.
+I use Context API for relatively simple global data, such as theme, language, or authentication information, where updates 
+and state management are straightforward.
 
 I prefer Redux Toolkit when the application has complex shared state, multiple components updating the same data, 
-or more involved business logic
-
+or more involved business logic.
 
 -----------------------------------------------------------------------------------------------------------------------
+Stale closure
+
+Stale closure occurs when a function captures an outdated state or prop value from a previous render. For example, when using 
+setInterval inside useEffect with an empty dependency array, the callback may continue using the initial state value. 
+I usually solve this using functional state updates like setCount(prev => prev + 1) or by providing the correct dependencies 
+in the dependency array.
+
+--------------------------------------------------------------------------------------------------------------------------
+Lifting state up
+
+Lifting state up means moving the state from a child component to its nearest common parent component so that multiple 
+child components can share and access the same state.
+
+
+----------------------------------------------------------------------------------------------------------------------------
 
 
 Microfrontend is an architecture where we split a large frontend application into smaller, independently developed and 
@@ -540,9 +556,6 @@ first but the Chennai API responds later, the old Chennai response might overwri
 To avoid this, I use techniques like AbortController, request cancellation, or request ID checking to ensure only the latest 
 request updates the UI.
 
-
-
-
 ----------------------------------------------------------------------------------
 Feature Flags
 
@@ -559,6 +572,17 @@ This allows us to control features independently without redeploying the fronten
 
 
 ---------------------------------------------------------------------------------
+Can you tell me in which scenarios we should use Redux and in which scenarios we should use state management?
+
+If the state is required only within a component, I prefer useState. If multiple components need simple shared data, 
+I use Context API. When the application has complex global state that needs predictable updates across multiple components, 
+I prefer Redux Toolkit.
+
+For example, in an e-commerce application, I use useState for search inputs, Context for theme management, 
+and Redux Toolkit for cart management
+
+
+----------------------------------------------------------------------------------
 
 🔹 1. Authentication
 Use secure authentication mechanisms such as JWT or session-based authentication to verify the user's identity.
