@@ -1,0 +1,62 @@
+GraphQL
+
+GraphQL is a query language for APIs.It allows clients to request exactly the data they need from the server.
+
+In REST API, we generally create multiple endpoints for different resources, such as /users, /users/1, and /users/1/orders.
+
+But in GraphQL, we typically use a single endpoint, such as /graphql, and clients specify which fields they need.
+
+For example, if I want user details along with their orders, I can request both in a single GraphQL query instead 
+of making multiple REST API calls.
+
+GraphQL helps reduce over-fetching and under-fetching of data and gives more flexibility to frontend developers.
+
+-------------------------------------------------------------------------------------------------------------------------------
+What are Query, Mutation and Subscription in GraphQL?
+
+In GraphQL, we mainly have three operation types: Query, Mutation and Subscription.
+1. Query is used to fetch or read data from the server.
+2. Mutation is used to create, update or delete data.
+3. Subscription is used to receive real-time updates from the server, generally using WebSockets.
+
+
+-------------------------------------------------------------------------------------------------------------------------------
+Resolvers
+
+Resolvers are functions in GraphQL responsible for fetching the actual data requested by the client.
+
+In REST APIs, we generally write controller functions to handle requests and return responses.
+
+Similarly, in GraphQL, we write resolver functions to handle Query, Mutation and other fields.
+
+When a client sends a GraphQL query, GraphQL identifies the requested fields and executes the corresponding 
+resolver functions to fetch the data from the database or external services.
+
+---------------------------------------------------------------------------------------------------------------------
+
+In GraphQL, the schema defines the structure of the API. It describes what data is available, what fields each object 
+contains, and which operations clients can perform.
+
+GraphQL uses a strongly typed system, meaning every field has a defined type.
+
+For example, if we are building a user management application, we can define a User type with ID, name and email fields.
+
+We also define Query for fetching data and Mutation for modifying data.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+In GraphQL, I generally handle authentication using JWT tokens.
+
+When a client sends a request, it passes the JWT token in the Authorization header.
+
+On the server side, I validate the token and attach the authenticated user information to the GraphQL context.
+
+Then, inside the resolver, I can access the context and check whether the user has permission to perform a particular operation.
+
+For example, only an authenticated user should be able to access their profile, and only an admin should be able to 
+delete another user's account.
+
+For error handling, I use proper GraphQL errors and avoid exposing sensitive internal server details.
+
+------------------------------------------------------------------------------------------------------------------
