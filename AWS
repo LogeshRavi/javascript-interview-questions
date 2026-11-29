@@ -1,0 +1,131 @@
+1.What is Amazon CloudWatch?
+
+Amazon CloudWatch is an AWS monitoring and observability service. We use it to monitor application performance, 
+collect logs, track metrics, and configure alerts.
+
+For example, if we deploy our Node.js application on an EC2 instance, CloudWatch helps us monitor CPU utilization, 
+memory usage, API errors, and application logs.
+
+If CPU utilization goes above a particular threshold, we can configure a CloudWatch alarm to notify the team through SNS.
+
+
+--------------------------------------------------------------------------------------------------------------------------
+
+2. What are the main components of CloudWatch?
+
+CloudWatch has several important components.
+1. CloudWatch Metrics – Used to monitor numerical data such as CPU utilization, memory usage, and request count.
+2. CloudWatch Logs – Used to collect and store application logs.
+3. CloudWatch Alarms – Used to trigger alerts when metrics cross a configured threshold.
+4. CloudWatch Dashboards – Used to visualize application performance in a single place.
+5. CloudWatch Logs Insights – Used to query and analyze application logs.
+6. CloudWatch Events / EventBridge – Used to respond to events and trigger automated actions.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+3.What is the difference between CloudWatch and CloudTrail?
+
+CloudWatch is mainly used for monitoring application and infrastructure performance, 
+whereas CloudTrail is used to track AWS account activity and API calls.
+
+For example, if I want to monitor EC2 CPU utilization, I use CloudWatch.
+
+If I want to know who terminated an EC2 instance or who modified an IAM policy, I use CloudTrail.
+
+
+---------------------------------------------------------------------------------------------------------------
+4. What is a CloudWatch Alarm?
+
+
+CloudWatch alarms monitor specific metrics based on configured thresholds.
+
+For example, suppose our EC2 server CPU utilization normally stays around 40%. If CPU utilization goes above 80% for five 
+consecutive minutes, we can configure a CloudWatch alarm.
+
+When the threshold is breached, the alarm changes its state and can trigger an SNS notification to inform 
+the development or DevOps team.
+
+------------------------------------------------------------------------------------------------------------------
+
+5.Amazon EC2
+
+Amazon EC2 stands for Elastic Compute Cloud. It is a service in AWS that allows us to create and run virtual servers in the cloud.
+
+We can use EC2 to deploy our Node.js backend, React application, or other services without maintaining physical servers.
+
+We can choose the server configuration based on our requirements, such as CPU, memory, storage and operating system.
+
+For example, if I have a Node.js application, I can launch an EC2 instance, install Node.js, deploy my application and 
+run it on that server. Users can access my application through its IP address or domain.
+
+
+---------------------------------------------------------------------------------------------------------------------------
+6.Amazon EKS
+
+Amazon EKS is a managed Kubernetes service provided by AWS. It helps us deploy, manage, and scale containerized 
+applications using Kubernetes.
+
+For example, suppose we have a Node.js backend application packaged into a Docker container. We can deploy that container 
+into an EKS cluster.
+
+EKS manages the Kubernetes control plane, while our application containers run on worker nodes using EC2 or AWS Fargate.
+
+It also helps with application scaling, container management, and high availability.
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+7.Amazon S3
+
+Amazon S3 is an object storage service provided by AWS. We use it to store and retrieve files such as images, videos, 
+documents, PDFs, and backups.
+
+For example, in a Node.js application, if a user uploads a profile picture, instead of storing the image directly on 
+our application server, we can upload it to an S3 bucket and store the image URL in our database.
+
+It is highly scalable, durable, and provides different storage classes based on our requirements.
+
+------------------------------------------------------------------------------------------------------------------------------
+
+8.AWS Lambda
+
+AWS Lambda is a serverless compute service that allows us to run code without managing servers. 
+We deploy our function, and AWS automatically handles the infrastructure, scaling, and execution.
+Lambda can be triggered by services such as API Gateway, S3, SQS, EventBridge, or DynamoDB Streams. 
+We are charged based on the compute time and requests rather than maintaining an always-running server.
+
+In my project, I used AWS Lambda for image thumbnail generation. When a user uploads or updates an image in an S3 bucket, 
+the S3 event triggers a Lambda function.
+The Lambda function receives the S3 object information, downloads or reads the image, resizes it to the required thumbnail 
+dimensions using an image-processing library such as Sharp, and then uploads the generated thumbnail back to S3.
+This approach is asynchronous and serverless, so I didn't need to keep a Node.js server running just for image processing.
+It also scales automatically when multiple images are uploaded.
+
+------------------------------------------------------------------------------------------------------------------------------
+
+9.IAM 
+
+IAM stands for Identity and Access Management.
+
+AWS IAM is a service used to manage users, roles, groups, and permissions in AWS.
+
+It helps us control who can access AWS resources and what actions they are allowed to perform.
+
+For example, suppose we have a Node.js application that needs to upload user profile images to an S3 bucket. 
+Instead of giving the application full access to AWS, we can create an IAM role with permission to upload files 
+only to a specific S3 bucket.
+
+This follows the principle of least privilege, meaning we provide only the permissions required to perform a particular task
+
+-------------------------------------------------------------------------------------------------------------------------------
+10.Amazon RDS
+
+Amazon RDS is a managed relational database service provided by AWS. It allows us to create, manage, and 
+operate relational databases in the cloud without manually handling most database administration tasks.
+
+It supports database engines like MySQL, PostgreSQL, Oracle, SQL Server, and MariaDB.
+
+For example, suppose we have a Node.js application that uses MySQL. Instead of installing and maintaining 
+MySQL on an EC2 server, we can create an RDS instance and connect our Node.js application to it.
+
+AWS handles tasks like automated backups, software patching, and infrastructure maintenance, depending on the configuration.
