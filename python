@@ -1,0 +1,125 @@
+1.What is the difference between List, Tuple, Set and Dictionary?
+
+Python provides different collection data types.
+- List: Ordered and mutable. Allows duplicate values.
+- Tuple: Ordered and immutable.
+- Set: Stores unique values and doesn't guarantee insertion order.
+- Dictionary: Stores data in key-value pairs.
+
+
+-----------------------------------------------------------------------------------------------
+
+2. What is the difference between == and is in Python?
+
+== compares the values of two objects, whereas is checks whether both variables refer to the same object in memory.
+
+
+------------------------------------------------------------------------------------------------
+
+3. What are *args and **kwargs in Python?
+
+*args allows a function to accept multiple positional arguments, and 
+**kwargs allows it to accept multiple keyword arguments.
+
+
+------------------------------------------------------------------------------------------------
+
+4. What is a decorator in Python?
+
+A decorator is a function that adds or modifies the behavior of another function without changing its original implementation.
+
+For example, I can use decorators for logging, authentication, and execution-time monitoring.
+
+
+------------------------------------------------------------------------------------------------
+5. What is the difference between synchronous and asynchronous programming?
+
+In synchronous programming, operations execute sequentially. The next operation waits until the current operation completes.
+
+In asynchronous programming, we can perform other tasks while waiting for an I/O operation to complete.
+
+Python supports asynchronous programming using async and await.
+
+------------------------------------------------------------------------------------------------
+6. What is OOP in Python? Explain its four principles.
+
+OOP stands for Object-Oriented Programming. It allows us to organize code using classes and objects.
+
+The four main principles are:
+1. Encapsulation – Keeping data and related methods together.
+2. Inheritance – Reusing functionality from another class.
+3. Polymorphism – Same interface, different implementations.
+4. Abstraction – Hiding implementation details and exposing essential functionality.
+
+
+
+------------------------------------------------------------------------------------------------
+
+7. What is FastAPI? Why do you use it?
+
+FastAPI is a modern Python web framework used to build high-performance REST APIs.
+
+It provides automatic request validation using Pydantic, asynchronous support, and automatic API documentation using Swagger UI.
+
+I can use FastAPI to develop backend services, similar to Express.js in Node.js.
+
+
+
+------------------------------------------------------------------------------------------------
+8.What is Pydantic? How does FastAPI use it?
+
+Pydantic is a Python library used for data validation and serialization.
+
+FastAPI uses Pydantic models to validate incoming request data automatically.
+
+For example, if an API expects an employee's name as a string and age as an integer, Pydantic validates the incoming request.
+
+
+------------------------------------------------------------------------------------------------
+9. What is Dependency Injection in FastAPI?
+
+Dependency Injection allows us to reuse common functionality without duplicating code.
+
+In FastAPI, we use Depends() to inject dependencies into API endpoints.
+
+For example, I can use it for database connections, authentication, and role-based authorization.
+
+------------------------------------------------------------------------------------------------
+10. How do you connect FastAPI with a database?
+
+FastAPI supports integration with different databases, including PostgreSQL, MySQL, MongoDB, and Oracle.
+
+For relational databases, I can use SQLAlchemy as an ORM to manage database operations.
+
+For mongodb, I can use PyMongo's Async API.
+
+I generally separate database logic from API routes and use dependency injection to manage database sessions.
+
+
+------------------------------------------------------------------------------------------------
+11.How do you handle large file uploads in FastAPI?
+
+For large file uploads, I use FastAPI's UploadFile instead of directly loading the entire file into memory.
+
+UploadFile uses a spooled temporary file, which can keep smaller files in memory and roll larger files over to disk.
+
+I read the uploaded file in chunks to avoid loading the entire file into application memory.
+
+For very large files, I prefer direct uploads to cloud storage such as AWS S3 using pre-signed URLs.
+
+
+------------------------------------------------------------------------------------------------
+12. How do you handle CPU-intensive tasks in FastAPI?
+
+
+CPU-intensive tasks are operations that require heavy CPU processing, such as image processing, video encoding, 
+complex calculations, and data processing.
+
+In FastAPI, I avoid executing CPU-intensive operations directly inside an async endpoint because they can block the event loop.
+
+Depending on the requirement, I use:
+1. Multiprocessing / ProcessPoolExecutor: For CPU-intensive calculations.
+2. Celery with Redis or RabbitMQ: For long-running background jobs.
+3. BackgroundTasks: For lightweight tasks that don't need a separate worker.
+
+-------------------------------------------------------------------------------------------------
