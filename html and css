@@ -106,6 +106,8 @@ Inline → ID → Class → Element
 px is a fixed CSS unit, percentage is relative to its containing block depending on the property, em is relative to the element's 
 parent font size when used for font-size, and rem is relative to the root HTML font size.
 
+7.How do you make an image responsive using CSS?
+To make an image responsive, we use max-width: 100% and height: auto
 
   dns
 local storage and session storage
