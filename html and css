@@ -17,6 +17,13 @@ Semantic tags describe the meaning of content clearly.
 <section>
 <nav>
 
+Instead of using <div> for everything, we use meaningful tags like <header>, <footer>, <nav>, and <article>.
+
+SEO: Helps search engines understand the page structure and content.
+Accessibility: Screen readers can understand page landmarks and help users navigate.
+Readability: Makes HTML code easier for developers to understand and maintain.
+Maintainability: Provides a clear structure for large applications.
+
 
 3.Difference between div and span
 
