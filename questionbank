@@ -1,0 +1,103 @@
+Javascript
+
+Execution Context
+Event Loop
+Hoisting
+var vs let vs const
+Temporal Dead Zone (TDZ)
+Scope & Scope Chain
+Closures
+this Keyword
+call, apply, bind
+Currying
+Debounce & Throttle
+async / await
+shallow vs deep copy
+Prototypes
+Memoization
+Callbacks
+Callbacks hell
+Chaining
+Optional chaining
+Event delegation
+Event bubbling
+Event capturing
+Generator functions
+Promise Chaning
+Promise.all,allSettled,any,race
+
+----------------------------------------------------------------
+
+TypeScript
+
+Interface and Type 
+Generics
+Union type
+Intersection type
+unknown and any
+Partial, Pick, and Omit
+Decorators
+
+----------------------------------------------------------------
+
+React
+
+React Fiber
+React rerender
+Concurrent feature
+React batching
+Suspense
+useImperativeHandle
+handle large lists
+hydration and mismatch
+performance
+handle error 
+optimize bundle size
+Lazy loading
+flushSync
+UseEffect and useLayoutEffect
+HOC
+useState
+useEffect
+useRef
+useReducer
+UseMemo
+useCallback
+React.memo
+Redux
+Redux Flow
+Redux Reducer
+Redux saga
+Redux Thunk 
+Redux Toolkit
+Redux vs Context API 
+SSR vs CSR
+Folder structure
+Function / class component
+keys
+lifecycle
+SOLID principles
+controlled and un controlled component
+custom hooks
+Stale closure
+Lifting state up
+Microfrontend
+Unit test 
+Rules of hooks
+race conditions
+
+
+------------------------------------------------------------------
+
+difference between List, Tuple, Set and Dictionary
+difference between == and is in Python
+*args and **kwargs
+decorator
+synchronous and asynchronous programming
+FastAPI
+Pydantic
+Dependency Injection
+connect FastAPI with a database
+handle CPU-intensive tasks in FastAPI
+handle large file uploads in FastAPI
+manage memory in FastAPI
