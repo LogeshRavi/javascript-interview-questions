@@ -8,8 +8,6 @@ This makes React better at handling animations, user input, and large component 
 
 ========================================================================================
 
-
-
 2.How does React determine when to re-render a component?
 
 React re-renders a component when its state, props, or context changes, or when its parent re-renders.
@@ -138,6 +136,14 @@ During SSR, React sends pre-rendered HTML to the browser. Hydration is the proce
 and makes that HTML interactive.Problems arise when server-rendered HTML doesn’t match the client render, 
 causing hydration mismatches, warnings, or full re-renders.
 
+example :
+Imagine we are displaying the current date and time.
+Server renders HTML with time 10:30 AM.
+Browser receives the HTML.
+Client-side React renders the component with time 10:31 AM.
+Server HTML and client output don't match.
+React reports a hydration mismatch
+
 ========================================================================================
 
 9.My React app suddenly became slow after adding a new feature — how do I find and fix the issue?
@@ -204,6 +210,16 @@ before allowing access. This ensures stateless, scalable authentication.”
  
 
 ========================================================================================
+how to implement RBAC (Role-Based Access Control)
+
+In my React applications, I implement RBAC using the user's role and permissions received from the backend after authentication. 
+I create reusable protected route components to restrict page access and conditional rendering to control buttons and features. 
+For example, an admin can delete users, while an employee can only view them. But frontend validation is not enough,
+so I also implement authorization middleware in Node.js to validate permissions at the API level. 
+This ensures unauthorized users cannot access restricted data even if they bypass the frontend.
+
+
+==============================================================================================================
 Lazy loading
 
 Lazy loading means loading a component or resource only when it's needed, instead of loading everything when the application starts.
@@ -214,6 +230,16 @@ and improves the initial loading experience.
 
 
 =====================================================================================
+flushSync
+
+flushSync is used to force React to synchronously update the DOM. Normally, React batches state updates for better performance. 
+But sometimes, we need the DOM to be updated immediately before performing another operation. 
+For example, in a chat application, after adding a message, we may need to access the newly rendered message 
+element for scrolling. In such cases, we can use flushSync. However, I avoid using it unnecessarily because it can 
+affect performance.
+
+
+=======================================================================================
 UseEffect and useLayoutEffect
 
 useEffect runs after the DOM is painted, so it does not block UI rendering. 
@@ -268,7 +294,7 @@ when the value changes.
 
 I mainly use it for two purposes: accessing DOM elements directly and storing values that don't need to update the UI.
 
-ex: focus an input field, Accessing DOM elements
+ex: focus an input field, Accessing DOM elements.
 =================================================================================================
 useReducer
 
@@ -307,7 +333,7 @@ For example, I might use useCallback when passing an event handler to a child co
   }, []);
 
 =============================================================================================
-
+React.memo
 
 React.memo is used to optimize functional components by skipping a render when their props are unchanged. 
 It performs a shallow comparison of props by default. If we pass new object or function references on every render, 
@@ -323,7 +349,7 @@ reducer is a pure function that takes the previous state and an action as argume
 
 ========================================================================================
 
-Redux
+Redux Flow
 
 Redux follows a unidirectional data flow, meaning data moves in one direction through the application.
 
@@ -336,6 +362,18 @@ Redux follows a unidirectional data flow, meaning data moves in one direction th
 
 
 ========================================================================================
+Redux
+
+Redux is used to manage global state in a centralized store.
+
+When an application grows, multiple components may need access to the same data. Passing props through multiple 
+component levels can become difficult, which is called prop drilling.
+
+Redux solves this by maintaining a centralized store, where different components can access and update shared state 
+using useSelector and useDispatch.
+
+
+=========================================================================================
 Redux saga
 
 
@@ -449,10 +487,12 @@ These principles make applications easier to test, maintain, and extend
 -----------------------------------------------------------------------------
 controlled and un controlled component
 
-controlled ---> form inputs are managed by the react states
+In a controlled component, React state controls the input value. We use useState and update the state whenever the user types.
 
+In an uncontrolled component, the DOM itself manages the input value. We use useRef to access the value when required.
 
-uncontrolled -->  inputs are managed by the DOM using ref
+For example, I prefer controlled components for login forms because I need validation and dynamic UI updates. 
+For simple forms or file inputs, uncontrolled components can be useful.
 
 
 --------------------------------------------------------------------------
@@ -490,7 +530,10 @@ Lifting state up
 Lifting state up means moving the state from a child component to its nearest common parent component so that multiple 
 child components can share and access the same state.
 
-
+Suppose we have two child components:
+- SearchInput – takes the search value.
+- SearchResult – displays the search result.
+Both components need the same search value, so we maintain the state in their common parent.
 ----------------------------------------------------------------------------------------------------------------------------
 
 
@@ -528,11 +571,6 @@ For example, if I have a search component in our contract dashboard, I write tes
 and displays the correct contract results.
 
 I focus on testing the component from the user's perspective rather than testing its internal implementation.
-
-
-
-
-
 
 ------------------------------------------------------------------------------------------------------------------------
 Rules of hooks
