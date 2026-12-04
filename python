@@ -123,3 +123,63 @@ Depending on the requirement, I use:
 3. BackgroundTasks: For lightweight tasks that don't need a separate worker.
 
 -------------------------------------------------------------------------------------------------
+
+13.How do you manage memory in FastAPI?
+
+When handling high traffic, I focus on avoiding unnecessary memory allocation and loading large datasets into application memory.
+
+I follow these approaches:
+1. Pagination: Fetch records in smaller batches instead of loading all records.
+2. Streaming: Use streaming responses when dealing with large files.
+3. Generators: Process large datasets one item at a time using yield.
+4. Database optimization: Retrieve only the required columns instead of fetching complete records.
+5. Connection pooling: Reuse database connections instead of creating new connections for every request.
+6. Memory monitoring: Monitor memory usage and identify memory leaks.
+
+--------------------------------------------------------------------------------------------------------
+14.How do you improve FastAPI performance for high traffic?
+
+For high-traffic applications, I focus on multiple areas.
+1. Use asynchronous I/O for database and external API calls.
+2. Add Redis caching for frequently accessed data.
+3. Optimize SQL queries and add proper database indexes.
+4. Implement pagination instead of returning large datasets.
+5. Use background workers for time-consuming operations.
+6. Configure multiple application workers.
+7. Use load balancing and horizontal scaling.
+8. Monitor response times, CPU and memory usage.
+
+
+--------------------------------------------------------------------------------------------------------------
+15.structure a large FastAPI application?
+
+
+I prefer a modular architecture instead of writing all APIs inside one file.
+I separate responsibilities:
+- Routes handle HTTP requests.
+- Schemas handle validation.
+- Services contain business logic.
+- Repositories handle database queries.
+- Models define database structures.
+- Dependencies handle reusable functionality.
+
+
+
+-----------------------------------------------------------------------------------------------------------
+16.How do you test FastAPI endpoints?
+
+FastAPI provides TestClient, which can be used with pytest to test API endpoints.
+
+------------------------------------------------------------------------------------------------------------
+17. Uvicorn
+
+Uvicorn is an ASGI server used to run FastAPI applications.
+
+FastAPI is responsible for handling API routes, request validation and business logic, whereas Uvicorn acts as the server 
+that listens for incoming HTTP requests and communicates with the FastAPI application.
+
+We generally run the application using uvicorn main:app --reload during development.
+
+For production, we can configure multiple worker processes and deploy behind a reverse proxy or load balancer.
+
+-------------------------------------------------------------------------------------------------------------------------
