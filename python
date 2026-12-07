@@ -1,8 +1,16 @@
 1.What is the difference between List, Tuple, Set and Dictionary?
 
 Python provides different collection data types.
-- List: Ordered and mutable. Allows duplicate values.
-- Tuple: Ordered and immutable.
+In Python, both List and Tuple are used to store multiple values.
+
+The main difference is mutability. Lists are mutable, so we can add, update and remove elements. 
+Tuples are immutable, so once we create them, we cannot modify their elements.
+
+For example, I would use a List to store dynamic user records or API response data. I would use a 
+Tuple for fixed values like coordinates or configuration data.
+
+Lists use square brackets, whereas Tuples use parentheses.
+
 - Set: Stores unique values and doesn't guarantee insertion order.
 - Dictionary: Stores data in key-value pairs.
 
@@ -26,6 +34,7 @@ Python provides different collection data types.
 
 4. What is a decorator in Python?
 
+
 A decorator is a function that adds or modifies the behavior of another function without changing its original implementation.
 
 For example, I can use decorators for logging, authentication, and execution-time monitoring.
@@ -41,7 +50,7 @@ In asynchronous programming, we can perform other tasks while waiting for an I/O
 Python supports asynchronous programming using async and await.
 
 ------------------------------------------------------------------------------------------------
-6. What is OOP in Python? Explain its four principles.
+6. What is OOP in Python? Explain its four principles. ***
 
 OOP stands for Object-Oriented Programming. It allows us to organize code using classes and objects.
 
@@ -66,7 +75,7 @@ I can use FastAPI to develop backend services, similar to Express.js in Node.js.
 
 
 ------------------------------------------------------------------------------------------------
-8.What is Pydantic? How does FastAPI use it?
+8.What is Pydantic? How does FastAPI use it? ----- update
 
 Pydantic is a Python library used for data validation and serialization.
 
@@ -183,3 +192,100 @@ We generally run the application using uvicorn main:app --reload during developm
 For production, we can configure multiple worker processes and deploy behind a reverse proxy or load balancer.
 
 -------------------------------------------------------------------------------------------------------------------------
+
+18.exception handling in Python?
+
+We use exception handling to prevent unexpected errors from crashing the application.
+Python provides try, except, else and finally.
+
+-------------------------------------------------------------------------------------------------
+19.difference between Path, Query and Body parameters
+
+We use these parameters to receive data from different parts of an HTTP request.
+- Path parameter: Identifies a particular resource.
+- Query parameter: Used for filtering, sorting and pagination.
+- Body parameter: Used to send structured data, usually for creating or updating records.
+
+
+-------------------------------------------------------------------------------------------------
+20.How do you handle exceptions in FastAPI?
+
+FastAPI provides HTTPException to return appropriate HTTP error responses.
+
+For example, if a user doesn't exist, I return a 404 response instead of returning an empty object.
+
+
+
+-------------------------------------------------------------------------------------------------
+
+21.identify and fix memory leaks in a Python backend
+
+First, I monitor the application's memory usage using tools like psutil, Prometheus and Grafana.
+
+If I notice that memory consumption keeps increasing even when the application is handling similar workloads, 
+I investigate whether there is a memory leak.
+
+I use Python's tracemalloc module to compare memory snapshots and identify which parts of the code are continuously allocating memory.
+
+For example, memory leaks can happen because of global variables holding unnecessary objects, database connections not being closed, 
+unlimited caching or large files being loaded completely into memory.
+
+Once I identify the issue, I fix it by properly managing resources, using context managers, limiting cache size and processing large 
+files in chunks.
+
+Finally, I run load tests again and monitor memory usage to verify that it remains stable.
+
+---------------------------------------------------------------------------------------------------------------------
+
+22.
+Flask is a lightweight Python web framework used to build web applications and REST APIs. It follows a flexible architecture 
+where we can choose the libraries for database connectivity, authentication, validation and other requirements.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+23. What is the difference between Flask and FastAPI?
+Flask	FastAPI
+WSGI-based	ASGI-based
+Lightweight framework	API-focused framework
+Flexible validation libraries	Pydantic integration
+No automatic API docs by default	Automatic Swagger documentation
+Primarily synchronous	Supports async endpoints
+Large extension ecosystem	Built-in dependency injection
+
+---------------------------------------------------------------------------------------------------------------------------
+
+24.create a REST API using Flask?
+
+Understand these Flask concepts:
+- @app.route() – Route definition.
+- request.get_json() – Read JSON request body.
+- jsonify() – Return JSON response.
+- request.args – Query parameters.
+- request.headers – Read request headers.
+- @app.before_request – Request processing hook.
+- @app.errorhandler() – Centralized error handling.
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+25.Generative AI?
+Generative AI is a type of AI that can generate new content such as text, images or code based on the input provided. 
+In application development, we can integrate LLM APIs like OpenAI or other model providers to build intelligent features such as
+chatbots, document summarization and question-answering systems.
+
+------------------------------------------------------------------------------------------------------------------
+
+26.LLM
+
+LLM stands for Large Language Model. It is trained on large amounts of text data and can understand and generate human-like 
+responses. We can interact with LLMs through APIs by sending prompts and receiving generated responses
+
+--------------------------------------------------------------------------------------------------------------------
+
+27.RAG
+Retrieval-Augmented Generation
+RAG is a technique where we combine information retrieval with an LLM. Instead of depending only on the model's training 
+knowledge, we retrieve relevant information from our own documents or database and provide that context to the LLM to generate more 
+accurate and relevant answers.
+
+------------------------------------------------------------------------------------------------------------------------------
